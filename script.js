@@ -50,7 +50,7 @@ function formaterPrix(montant) {
 // Retrouve un produit à partir de son numéro
 function trouverProduit(id) {
   return produits.find(function (produit) {
-    return produit.id === id;
+    return produit.id === Number(id);
   });
 }
 
@@ -119,7 +119,7 @@ function ajouterAuPanier(id) {
 // Retire complètement un produit du panier
 function retirerDuPanier(id) {
   panier = panier.filter(function (l) {
-    return l.id == id;
+    return l.id !== id;
   });
 
   afficherPanier();
@@ -128,6 +128,7 @@ function retirerDuPanier(id) {
 // Vide tout le panier
 function viderPanier() {
   panier = [];
+  afficherPanier();
 }
 
 // Calcule le total à payer
